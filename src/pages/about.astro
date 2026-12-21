@@ -1,21 +1,81 @@
+---
+const pageTitle = "About Me";
+
+const identity = {
+    firstName: "David",
+    lastName: "Woods",
+    country: "USA",
+    occupation: "Student (CompSci)",
+    hobbies: ["Cars", "Gaming", "Lifting"],
+}
+
+const skills = ["Java", "Python", "CSS", "HTML", "Astro"];
+
+const happy = true;
+const finished = false;
+const goal = 3;
+
+const skillColor = "crimson";
+const fontWeight = "bold";
+const textCase = "uppercase";
+
+---
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>About</title>
-	</head>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{pageTitle}</title>
+    {/* the style block sets the style for each item listed before the bracket
+        Adding a define:vars{{ }} section can pull variable values from the above code block */}
+    <style define:vars={{skillColor, fontWeight, textCase}}>
+      h1 {
+        color: purple;
+        font-size: 4rem;
+      }
+      .skill {
+        color: var(--skillColor); /* the variable is referenced here */
+        font-weight: var(--fontWeight);
+        text-transform: var(--textCase);
+      }
+    </style>
+  </head>
 	<body>
         <a href="/">Home</a>
 		<a href="/about/">About</a>
         <a href="/blog/">Blog</a>
-        <h1>About Me</h1>
+        <h1>{pageTitle}</h1>
         <h2>The story so far...</h2>
-        <p>I am a new developer and a career-changer going through the process of learning how to make
-            a website, create projects, and ready myself for the job market once again! I will document my thought process,
+        <p>I am a new developer and a career-changer going through the process of learning how to make a website, 
+            create projects, and ready myself for the job market once again! I will document my thought process, 
             things I've learned, and other details about my journey along the way. Check my blog section to see my
             struggles and successes!
         </p>
+        <p>Here are a few facts about me:</p>
+        <ul>
+        <li>My name is {identity.firstName}.</li>
+        <li>I live in the {identity.country} and I am currently a {identity.occupation}.</li>
+        {/* use the && operator along with short-circuiting to perform a shortened conditional 
+        ex: {some conditional && the thing to perform if true} */}
+        {identity.hobbies.length >= 2 &&
+            <li>Two of my hobbies are: {identity.hobbies[0]} and {identity.hobbies[1]}</li>
+        }
+        </ul>
+        <p>My skills are:</p>
+        <ul>
+        {/* the '.map()' function grabs each element from a list and then performs '=>' an action */}
+        {skills.map((skill) => <li class="skill">{skill}</li>)}
+        </ul>
+
+        {/* these show only if the variables are true */}
+        {happy && <p>I am happy to be learning Astro!</p>}
+
+        {finished && <p>I finished this tutorial!</p>}
+        
+        {/* The strict conditional '===' evals to true if the objects on either side are EXACTLY the same.
+            The ternary operator '?' is used in conjunction with ":" to decide which code to run
+            ex: this === this ? run this if true :  or this if false */}
+        {goal === 3 ? <p>My goal is to finish in 3 days.</p> : <p>My goal is not 3 days.</p>}
+
+
 	</body>
 </html>
