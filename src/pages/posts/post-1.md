@@ -28,5 +28,5 @@ Now there are a lot of things that I need to do that I have never done before, s
 
 <b>I feel like this might be a good place to mention my thoughts on AI use. I am very wary of how I use AI, given that I am still in a learning environment until I graduate. I have noticed some issues with students using AI to such an extenct that I think their degree might just be given to ChatGPT at this point. Personally, I do not want to surrender my ability to critically think to my AI overlords just yet. I also think AI is being used in many places that are either not useful or directly harmful to humans and the environment. This is a technology that has immense potential for good and most certainly for evil. Regulation is needed to ensure safeguards are in place to protect workers, the environment, and keep AI from becoming the next arms race. I could go on for a while on this topic, but for the sake of the reader's sanity, I will pause for now.</b>
 
-
+Will post more later today...
 </div>
