@@ -1,0 +1,13 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+const { frontmatter } = Astro.props;
+---
+<BaseLayout pageTitle={frontmatter.title}>
+    <h4> {frontmatter.description} </h4>
+    <p> Written by {frontmatter.author} <br>
+        Published: {frontmatter.pubDate}
+    </p>
+    <div style="max-width: 100ch";>
+        <slot />
+    </div>
+</BaseLayout>

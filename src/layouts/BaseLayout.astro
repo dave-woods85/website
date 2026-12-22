@@ -1,0 +1,43 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+/* Allows for passing of parameters */
+const {pageTitle, skillColor, fontWeight, textCase} = Astro.props;
+---
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{pageTitle}</title>
+        {/* the style block sets the style for each item listed before the bracket.
+        Adding a define:vars{{ }} section can pull variable values from the above code block.
+        Adding is:global and then adding the variables to the Astro.props at the top allows
+        for parameter passing from another component */}
+        <style is:global define:vars={{skillColor, fontWeight, textCase}}>
+        h1 {
+            color: purple;
+            font-size: 4rem;
+        }
+        .skill {
+            color: var(--skillColor); /* the variable is referenced here */
+            font-weight: var(--fontWeight);
+            text-transform: var(--textCase);
+        }
+        </style>
+	</head>
+	<body>
+		<Header />
+		<h1>{pageTitle}</h1>
+        {/* 'slot' allows a page to pass it's contents into the layout
+        ex: everything in between '<BaseLayout></BaseLayout>' within the page file */}
+        <slot />
+		<Footer />
+		<script>
+			import "../scripts/menu.js";
+		</script>	
+	</body>
+</html>
