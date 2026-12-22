@@ -1,9 +1,10 @@
 ---
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 
-const pageTitle = "Home";
+const pageTitle = 'Home';
 ---
-
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
@@ -13,12 +14,11 @@ const pageTitle = "Home";
 		<title>{pageTitle}</title>
 	</head>
 	<body>
-		<a href="/">Home</a>
-		<a href="/about/">About</a>
-		<a href="/blog/">Blog</a>
+		<Navigation />
 		<h1>{pageTitle}</h1>
 		<h2>
 			PAGE UNDER CONSTRUCTION BY A NOOB. PLEASE STAND BY.
 		</h2>
+		<Footer />
 	</body>
 </html>

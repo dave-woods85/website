@@ -1,4 +1,6 @@
 ---
+import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 
 const pageTitle = "About Me";
@@ -42,9 +44,7 @@ const textCase = "uppercase";
     </style>
   </head>
 	<body>
-        <a href="/">Home</a>
-		<a href="/about/">About</a>
-        <a href="/blog/">Blog</a>
+        <Navigation />
         <h1>{pageTitle}</h1>
         <h2>The story so far...</h2>
         <p>I am a new developer and a career-changer going through the process of learning how to make a website, 
@@ -78,6 +78,6 @@ const textCase = "uppercase";
             ex: this === this ? run this if true :  or this if false */}
         {goal === 3 ? <p>My goal is to finish in 3 days.</p> : <p>My goal is not 3 days.</p>}
 
-
+        <Footer />
 	</body>
 </html>
