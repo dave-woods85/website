@@ -7,7 +7,7 @@ author: 'Dave Woods'
 image:
     url: 'https://docs.astro.build/assets/rose.webp'
     alt: 'The Astro logo on a dark background with a pink glow.'
-tags: ["astro", "blogging", "career-changer"]
+tags: ["astro", "blogging", "career-changer", "learning in public"]
 ---
 
 <b>The first post!</b> Okay so, there are several things on my to-do list that I would like to complete before my next set of classes begins in Jan:

@@ -13,7 +13,7 @@ const pageTitle = "Blog";
         {allPosts.map((post: any) => 
             <BlogPost url={post.url} title={post.frontmatter.title} />
                 <aside>
-                    {post.frontmatter.pubDate} :: {post.frontmatter.description}
+                    {post.frontmatter.pubDate} <b>::</b> <em>{post.frontmatter.description}</em>
                 </aside>
             )}
         </ul>

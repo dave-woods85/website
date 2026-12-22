@@ -3,11 +3,34 @@ import BaseLayout from "./BaseLayout.astro";
 const { frontmatter } = Astro.props;
 ---
 <BaseLayout pageTitle={frontmatter.title}>
-    <h4> {frontmatter.description} </h4>
-    <p> Written by {frontmatter.author} <br>
+    <h4><em> {frontmatter.description} </em></h4>
+    <p> Written by: {frontmatter.author} <br>
         Published: {frontmatter.pubDate}
     </p>
-    <div style="max-width: 100ch";>
+    <div style="max-width: 100ch", class="tags">
+        {frontmatter.tags.map((tag: string) => (
+        <p class="tag"><a href={`/tags/${tag}`}>{tag}</a></p>
+        ))}
         <slot />
     </div>
 </BaseLayout>
+
+<style>
+    a {
+        color: #00539F;
+    }
+
+    .tags {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .tag {
+        margin: .1em;
+        border: dotted 1.5px #572070;
+        border-radius: .3em;
+        padding: .1em .2em;
+        font-size: 1em;
+        background-color: #c7c7c7;
+    }
+</style>
